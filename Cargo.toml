@@ -1,0 +1,24 @@
+[package]
+name = "moltis-matrix"
+version = "0.1.0"
+edition = "2021"
+description = "Matrix/Element channel plugin for Moltis"
+license = "MIT"
+repository = "https://github.com/dr34ming/moltis-element"
+
+[dependencies]
+moltis-channels = { git = "https://github.com/dr34ming/moltis", branch = "main" }
+moltis-common = { git = "https://github.com/dr34ming/moltis", branch = "main" }
+matrix-sdk = { version = "0.16", features = ["markdown"] }
+
+async-trait = "0.1"
+secrecy = { version = "0.8", features = ["serde"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["rt", "macros", "sync", "time"] }
+tokio-util = { version = "0.7", features = ["rt"] }
+tracing = "0.1"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
