@@ -107,7 +107,7 @@ impl ChannelPlugin for MatrixPlugin {
         let device_id_str = cfg.device_id.clone().unwrap_or_else(|| format!("moltis_{account_id}"));
 
         // Restore session with access token
-        let user_id: OwnedUserId = if let Some(ref uid) = cfg.user_id {
+        let user_id: OwnedUserId = if let Some(uid) = &cfg.user_id {
             uid.parse()
                 .map_err(|e: matrix_sdk::ruma::IdParseError| {
                     ChannelError::invalid_input(format!("invalid user_id: {e}"))

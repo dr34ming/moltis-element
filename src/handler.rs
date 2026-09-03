@@ -92,7 +92,7 @@ pub async fn handle_room_message(
         .flatten()
         .and_then(|m| m.display_name().map(|s| s.to_string()));
 
-    if let Some(ref emoji) = config.ack_reaction {
+    if let Some(emoji) = &config.ack_reaction {
         let room_clone = room.clone();
         let event_id_clone = ev.event_id.clone();
         let emoji_clone = emoji.clone();
@@ -106,7 +106,7 @@ pub async fn handle_room_message(
         });
     }
 
-    if let Some(ref log) = message_log {
+    if let Some(log) = &message_log {
         let _ = log
             .log(MessageLogEntry {
                 id: 0,
@@ -140,7 +140,7 @@ pub async fn handle_room_message(
         audio_filename: None,
     };
 
-    if let Some(ref sink) = event_sink {
+    if let Some(sink) = &event_sink {
         sink.emit(ChannelEvent::InboundMessage {
             channel_type: ChannelType::Matrix,
             account_id: account_id.clone(),
@@ -179,7 +179,7 @@ async fn handle_otp(
         match result {
             OtpVerifyResult::Approved => {
                 let _ = send_text(room, "Access granted.").await;
-                if let Some(ref sink) = event_sink {
+                if let Some(sink) = &event_sink {
                     sink.emit(ChannelEvent::OtpResolved {
                         channel_type: ChannelType::Matrix,
                         account_id: account_id.into(),
@@ -227,7 +227,7 @@ async fn handle_otp(
                  Or enter it here if you have it."
             );
             let _ = send_text(room, &msg).await;
-            if let Some(ref sink) = event_sink {
+            if let Some(sink) = &event_sink {
                 sink.emit(ChannelEvent::OtpChallenge {
                     channel_type: ChannelType::Matrix,
                     account_id: account_id.into(),

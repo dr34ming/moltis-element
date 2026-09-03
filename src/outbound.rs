@@ -96,7 +96,7 @@ impl ChannelOutbound for MatrixOutbound {
                 .map_err(|e| ChannelError::external("matrix send_media text", e))?;
         }
 
-        if let Some(ref media) = payload.media {
+        if let Some(media) = &payload.media {
             debug!(account_id, url = %media.url, "media attachment (URL-based upload not yet implemented)");
         }
 
@@ -221,7 +221,7 @@ impl ChannelStreamOutbound for MatrixOutbound {
                             } else if sent_event_id.is_some()
                                 && last_edit.elapsed() >= STREAM_EDIT_THROTTLE
                             {
-                                if let Some(ref eid) = sent_event_id {
+                                if let Some(eid) = &sent_event_id {
                                     let edit = make_edit_content(eid, &buffer);
                                     if let Err(e) = room.send(edit).await {
                                         warn!("stream edit failed: {e}");
@@ -231,7 +231,7 @@ impl ChannelStreamOutbound for MatrixOutbound {
                             }
                         }
                         Some(StreamEvent::Done) => {
-                            if let Some(ref eid) = sent_event_id {
+                            if let Some(eid) = &sent_event_id {
                                 let edit = make_edit_content(eid, &buffer);
                                 let _ = room.send(edit).await;
                             } else if !buffer.is_empty() {
@@ -245,7 +245,7 @@ impl ChannelStreamOutbound for MatrixOutbound {
                             warn!("stream error: {e}");
                             if !buffer.is_empty() {
                                 buffer.push_str("\n\n[stream error]");
-                                if let Some(ref eid) = sent_event_id {
+                                if let Some(eid) = &sent_event_id {
                                     let edit = make_edit_content(eid, &buffer);
                                     let _ = room.send(edit).await;
                                 } else {
